@@ -1,0 +1,238 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Shot Clock</title>
+    <style>
+        body {
+            font-family: 'Poppins', sans-serif;
+            color: white;
+            background-color: black;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            height: 100vh;
+            margin: 0;
+        }
+        .form-container {
+            background-color: white;
+            color: black;
+            padding: 20px;
+            border-radius: 12px;
+            box-shadow: 0 0 10px rgba(0, 0, 0, 0.1);
+            width: 600px;
+            box-sizing: border-box;
+            position: relative;
+        }
+        .form-container::before {
+            content: '';
+            display: block;
+            height: 15px;
+            background-color: #4f6ca4;
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            border-top-left-radius: 12px;
+            border-top-right-radius: 12px;
+        }
+        h1 {
+            font-weight: bold;
+            color: black;
+            text-align: center;
+        }
+        h5 {
+            font-weight: 100;
+            text-align: center;
+            color: black;
+        }
+        label, input, select, option {
+            color: black;
+            font-family: 'Poppins', sans-serif;
+        }
+        input[type="text"], select {
+            background-color: #f0f0f0;
+            color: black;
+            border: 1px solid #ccc;
+            padding: 10px;
+            width: 100%;
+            box-sizing: border-box;
+            border-radius: 12px;
+            font-family: 'Poppins', sans-serif;
+        }
+        .footer {
+            text-align: left;
+            margin-top: 20px;
+            color: black;
+            font-family: 'Poppins', sans-serif;
+            font-size: 10px;
+        }
+        .result-container {
+            margin-top: 20px;
+            color: black;
+            font-family: 'Poppins', sans-serif;
+        }
+    </style>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;600&display=swap" rel="stylesheet">
+<script>
+    function showInfo() {
+        var dropdown = document.getElementById('dropdown');
+        var selectedValue = dropdown.value;
+        var info = getInfo(selectedValue);
+
+        var resultContainer = document.getElementById('resultContainer');
+        resultContainer.innerHTML = "<b>Error Code:</b> " + selectedValue + "<br><b>Description:</b> " + info.description + "<br><b>Troubleshooting Steps:</b> " + info.troubleshooting;
+    }
+
+    function getInfo(code) {
+        var info = {
+            description: "",
+            troubleshooting: ""
+        };
+        switch (code) {
+            case "1001":
+                info.description = "User is getting 1001 error code.";
+                info.troubleshooting = "<ol><li>Update their app to the latest version.</li></ol>";
+                break;
+            case "1400":
+                info.description = "Users are receiving the error message 1400 and explaining that 'There was an error playing this video. Please check your connection or try again.";
+                info.troubleshooting = "<ol><li>Identify / Ask customer's device.</li><li>Troubleshooting steps based on the user's device.</li><li>Refresh entitlements via 360 app.</li><li>Ask HAR file from the user (for web).</li></ol>";
+                break;
+            case "3008":
+                info.description = "Users are receiving error code 4-62-3008 (TV3 rights server denied authorization).";
+                info.troubleshooting = "<ol><li>To prevent this, the user needs to log off of the original device completely if they are going to watch it next time on another device.</li></ol>";
+                break;
+            case "3097":
+                info.description = "User is getting error code 3097.";
+                info.troubleshooting = "<ol><li>Identify / Ask customer's device.</li><li>Troubleshooting steps based on the user's device.</li><li>Ask the user if it's okay with them to create a new account (since this is our current workaround for this issue).</li><li>If it's okay with the user, proceed with the verification process.</li><li>Have the user create a new account.</li><li>Have them check/test if the 3097 error does not show.</li><li>If there is no error, ask them to continue using that new account and we will provide them a promo code so that they can enjoy NBA without having 3097 error.</li><li>Get a promo code from TL (should be equivalent to their current subscription) OR create a new order (if we are able to).</li><li>We should then cancel/remove their subscription from their previous account that has the 3097 error.</li></ol>";
+                break;
+            case "11-4-71-2001":
+                info.description = "Apple TV/iOS Users receiving a 4-71-2001 playback error code on live and on demand games.";
+                info.troubleshooting = "<ol><li>Identify / Ask customer's device</li><li>Troubleshooting steps based on the user's device</li><li> Refresh Entitlements via 360 app</li></ol>";
+                break;
+            case "12 -Access Token Cannot Be Null":
+                info.description = "";
+                info.troubleshooting = "<ol><li>Identify / Ask customer's device</li><li>Troubleshooting steps based on the user's device</li><li> Refresh Entitlements via 360 app</li><li>Remove devices in Janrain</li></ol>";
+                break;
+            case "4-63-404":
+                info.description = "User is getting 4-63-404: Not found This session ID is not generated by the server.";
+                info.troubleshooting = "<ol><li>Identify / Ask customer's device</li><li>Troubleshooting steps based on the user's device</li><li>Check IP</li><li>Have the user login using TV Provider (if applicable)</li><li>Reboot modem</li></ol>";
+                break;
+            case "4-73-2202":
+                info.description = "";
+                info.troubleshooting = "<ol><li>Identify / Ask customer's device</li><li>Troubleshooting steps based on the user's device</li><li> Refresh Entitlements via 360 app</li></ol>";
+                break;
+            case "A&V out of sync on Apple TV":
+                info.description = "";
+                info.troubleshooting = "<ol><li>Identify / Ask customer's device</li><li>Troubleshooting steps based on the user's device</li><li> Refresh Entitlements via 360 app</li></ol>";
+                break;
+            case "App Freeze after Ad":
+                info.description = "";
+                info.troubleshooting = "<ol><li>Identify / Ask customer's device</li><li>Troubleshooting steps based on the user's device</li><li> Refresh Entitlements via 360 app</li></ol>";
+                break;
+            case "4-72-2101":
+                info.description = "";
+                info.troubleshooting = "<ol><li>Identify / Ask customer's device</li><li>Troubleshooting steps based on the user's device</li><li> Refresh Entitlements via 360 app</li></ol>";
+                break;
+            case "Code 2003 Invalid DRM error":
+                info.description = "User getting Group: Invalid DRM error with DRM_FAILED_LICENSE_REQUEST Code: 2003 when trying to watch live games on web.";
+                info.troubleshooting = "<ol><li>Reset browser settings to default</li><li>Allow protected content on browser (chrome)</li><li>Update Browsers and/or Clear Cache and Cookies</li></ol>";
+                break;
+            case "Fire TV Buffering":
+                info.description = "";
+                info.troubleshooting = "<ol><li>Identify / Ask customer's device</li><li>Troubleshooting steps based on the user's device</li><li> Refresh Entitlements via 360 app</li></ol>";
+                break;
+            case "TVE Upgrade error live and VOD":
+                info.description = "";
+                info.troubleshooting = "<ol><li>Identify / Ask customer's device</li><li>Troubleshooting steps based on the user's device</li><li> Refresh Entitlements via 360 app</li></ol>";
+                break;
+            case "TVE VOD-only Game Access Issue":
+                info.description = "";
+                info.troubleshooting = "<ol><li>Identify / Ask customer's device</li><li>Troubleshooting steps based on the user's device</li><li> Refresh Entitlements via 360 app</li></ol>";
+                break;
+            case "Unable to select 1080p":
+                info.description = "This is intended on Chrome and Firefox. No need to escalate any user reports of this while on the Chrome or Firefox Browsers. They should not have the ability to view in 1080p. Other browsers should have 1080p option.";
+                info.troubleshooting = "<ol><li>Identify / Ask customer's device</li><li>Troubleshooting steps based on the user's device</li><li>Ask HAR file from the user (for web)</li></ol>";
+                break;
+            case "Unwanted Upgrade or Fraud Claim":
+                info.description = "User who currently has a standard subscription unknowingly upgraded to the premium subscription.";
+                info.troubleshooting = "<ol><li>Remove the upgraded subscription</li><li>Refund the upgrade charge</li><li>Re-add the subscription they had purchased previously as a new order with 100% off</li><li>Update validity till date accordingly (based on the previous subscription)</li></ol>";
+                break;
+            case "Upgrade to Watch":
+                info.description = "User on existing subscription is being asked to upgrade to watch a game.";
+                info.troubleshooting = "<ol><li>Identify / Ask customer's device</li><li>Troubleshooting steps based on the user's device</li><li> Refresh Entitlements via 360 app</li></ol>";
+                break;
+            case "Video freeze":
+                info.description = "Video freezes during games.";
+                info.troubleshooting = "<ol><li>Identify / Ask customer's device</li><li>Troubleshooting steps based on the user's device</li><li> Refresh Entitlements via 360 app</li></ol>";
+                break;
+            case "50019":
+                info.description = "";
+                info.troubleshooting = "<ol><li>Identify / Ask customer's device</li><li>Troubleshooting steps based on the user's device</li><li> Refresh Entitlements via 360 app</li></ol>";
+                break;
+            case "Black Screen":
+                info.description = "Experiences black screen when watching VOD content.";
+                info.troubleshooting = "<ol><li>Identify / Ask customer's device</li><li>Troubleshooting steps based on the user's device</li><li> Refresh Entitlements via 360 app</li></ol>";
+                break;
+            case "7027":
+                info.description = "System is detecting that the user is using a VPN.";
+                info.troubleshooting = "<ol><li>Identify / Ask customer's device</li><li>Troubleshooting steps based on the user's device</li><li>Ask if they are on VPN</li><li>Ask for their Public IP</li><li>Identify if they are using proxy.</li><li>If they are not using a proxy/VPN - check if they are on WiFi</li><li>If they are on WiFi, have the user try on Mobile Data.</li><li>If working on Mobile Data, have them contact their ISP to fix the issue since the issue is on their end not ours.</li><li>f not working on Mobile Data, escalate the issue to TL.</li></ol>";
+            case "11-4-74-2301 DRM error":
+                info.description = "";
+                info.troubleshooting = "<ol><li>Identify / Ask customer's device</li><li>Troubleshooting steps based on the user's device</li><li>Ask the user to restart his modem</li><li>Refresh Entitlements via 360 app</li></ol>";
+                break;
+
+                // Add cases for other codes with their descriptions and troubleshooting steps
+                default:
+                    info.description = "No description available.";
+                    info.troubleshooting = "No troubleshooting steps available.";
+                    break;
+            }
+            return info;
+        }
+    </script>
+</head>
+<body>
+    <div class="form-container">
+        <h1>XO - NBA Tech Issue Guide</h1>
+        <form id="myForm" action="NA" method="POST">
+
+            <label for="dropdown"><b>ERROR CODE *</b></label><br>
+            <select id="dropdown" name="dropdown" onchange="showInfo()" required>
+                <option value="empty">--</option>
+                <option value="1001">1001</option>
+                <option value="1400">1400</option>
+                <option value="3008">3008</option>
+                <option value="3097">3097</option>
+                <option value="11-4-71-2001">11-4-71-2001</option>
+                <option value="12 -Access Token Cannot Be Null">12 -Access Token Cannot Be Null</option>
+                <option value="4-63-404">4-63-404</option>
+                <option value="4-73-2202">4-73-2202</option>
+                <option value="A&V out of sync on Apple TV">A&V out of sync on Apple TV</option>
+                <option value="App Freeze after Ad">App Freeze after Ad</option>
+                <option value="4-72-2101">4-72-2101</option>
+                <option value="Code 2003 Invalid DRM error">Code 2003 Invalid DRM error</option>
+                <option value="Fire TV Buffering">Fire TV Buffering</option>
+                <option value="TVE Upgrade error live and VOD">TVE Upgrade error live and VOD</option>
+                <option value="TVE VOD-only Game Access Issue">TVE VOD-only Game Access Issue</option>
+                <option value="Unable to select 1080p">Unable to select 1080p</option>
+                <option value="Unwanted Upgrade or Fraud Claim">Unwanted Upgrade or Fraud Claim</option>
+                <option value="Upgrade to Watch">Upgrade to Watch</option>
+                <option value="Video freeze">Video freeze</option>
+                <option value="50019">50019</option>
+                <option value="Black Screen">Black Screen</option>
+                <option value="7027">7027</option>
+                <option value="11-4-74-2301 DRM error">11-4-74-2301 DRM error</option>
+            </select>      
+
+            <br><br>
+            <input type="hidden" id="ipField" name="ipAddress">
+        </form>
+        <div id="resultContainer" class="result-container">
+            <!-- Information will be displayed here -->
+        </div>
+        <div class="footer">
+            Created by:<br>Ralph Lawrence Villamor  |  Team Lead - NBA<br><br>
+        </div>
+    </div>
+</body>
+</html>
